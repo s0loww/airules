@@ -10,6 +10,10 @@ kind: process
 says *through which channel* each check runs and *what its verdict is worth*.
 Concrete runners, ports and tools come from the project profile.
 
+Use `acceptance.md` for timing, evidence reuse and per-criterion status.
+A local green result covers only its exercised behavior. Run project-wide
+regression at final acceptance.
+
 ## Layers
 
 | Layer | Question it answers | Channel (category) | Gates the change? |

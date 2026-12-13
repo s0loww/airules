@@ -49,6 +49,9 @@ explicitly blocked, not executable-looking placeholders.
   processes, read credentials or write reports. Even a runner's `doctor` or
   `deploy-preview` can have such effects. Check the declared channel, session
   freshness and source-to-target match without broadening trust or permissions.
+- **Cadence:** record separate local, integration and final selections with
+  their commands, expected IDs and fixture/build identity. Group compatible
+  deployments. Preserve a reason for any broad rerun.
 - **Feature checks:** bind acceptance criteria to saved deterministic scenarios
   where available. Interactive exploration supplies observations for this run;
   it does not replace an affected regression gate. Use `1c-business-tests` or

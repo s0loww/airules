@@ -70,13 +70,15 @@ Implement tasks from an OpenSpec change.
    - Show which task is being worked on
    - Make the code changes required
    - Keep changes minimal and focused
+   - Run the block's targeted check. Batch compatible deliveries. At integration
+     smoke the interactions. Reserve global checks for the final acceptance block.
    - Mark task complete in the tasks file: `- [ ]` → `- [x]`
    - Continue to next task
 
    **Pause if:**
    - Task is unclear → ask for clarification
    - Implementation reveals a design issue → suggest updating artifacts
-   - Error or blocker encountered → report and wait for guidance
+   - Unresolved blocker requiring user input → report the decision needed
    - User interrupts
 
 7. **On completion or pause, show status**
@@ -84,7 +86,7 @@ Implement tasks from an OpenSpec change.
    Display:
    - Tasks completed this session
    - Overall progress: "N/M tasks complete"
-   - If all done: run the closing gate of `verification-matrix.md` and match every acceptance criterion / spec scenario of the change against actual check results. Suggest archive only when each one has evidence; a check that was not run is reported as not run — never as passed, and a skipped tool or missing environment is not a user waiver
+   - If implementation is done: reconcile existing evidence and run only outstanding checks of the closing gate of `verification-matrix.md` and match every acceptance criterion / spec scenario of the change against actual check results. Suggest archive only when each one has evidence; a check that was not run is reported as not run — never as passed, and a skipped tool or missing environment is not a user waiver
    - If paused: explain why and wait for guidance
 
 **Output During Implementation**

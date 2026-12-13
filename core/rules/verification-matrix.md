@@ -48,12 +48,17 @@ bindings remain an explicit unavailable check until resolved.
 
 ## Closing gate — full-cycle change
 
+Apply once to the integrated change under `acceptance.md`. Applicability
+and blocking effect are independent. Required checks block acceptance when
+missing or unsuccessful. Exploration and operational memory are advisory.
+
+
 The matrix above picks the right *set* of checks by change type. This section
 adds the *order and stop criteria* for any non-trivial change before declaring
-it "done". Hard gates run in order; each has an explicit pass/fail criterion
+it "done". Applicable numbered checks run in order; each has an explicit pass/fail criterion
 and a bounded retry budget.
 
-### Hard gates
+### Required checks by scope
 
 1. **Syntax** — every affected module through the project's syntax check
    tool. Pass: zero `error`-level items. Budget: up to 3 fix → re-check rounds,
@@ -87,7 +92,7 @@ and a bounded retry budget.
    validation used. For a form file additionally confirm the form opens in
    the platform's native designer without warnings, when feasible.
 
-### Soft gates — as applicable
+### Scenario checks — required when applicable, except advisory memory
 
 - **A. Reproduction case (debugging tasks)** — re-run the phase-1 feedback
   loop from `debugging-loop.md` on the original, unminimised scenario after
@@ -106,14 +111,13 @@ and a bounded retry budget.
   and nothing dropped for uncertainty — the reviewer roles own that reporting
   contract; do not restate or narrow it here.
 - **D. Automated tests (only when the project has a test suite)** — the
-  tests affected by the change pass, in the gating layers of
+  full project regression suite passes, in the gating layers of
   `test-model.md`; advisory layers (agent exploration, simulation) never
   stand in for them. A bug fix additionally carries a
   regression test at a correct seam, built from the minimised reproduction —
   or the absence of a correct seam is recorded in "Risks"
   (`debugging-loop.md`, phase 5). New tests follow `test-discipline.md`: no
-  tautological or implementation-coupled tests, seams pre-agreed in the
-  plan. Do not introduce a test suite into a project that has none as a side
+  tautological or implementation-coupled tests, seams identified in the plan. Do not introduce a test suite into a project that has none as a side
   effect of a change.
 - **E. Coverage reconciliation (a set of inputs must be fully covered by a set
   of rules)** — applies when the change maps many varied inputs onto branches,
@@ -174,11 +178,6 @@ and a bounded retry budget.
 
 ### Handover summary — what the user sees
 
-After the gates pass the report contains: (1) **What was done** — the result first,
-no preamble; (2) **Changed files** — each path in backticks, one line;
-(3) **Context sources** — for non-trivial code/metadata changes the sources
-actually used (templates, project code, metadata, platform/standards docs);
-(4) **Risks** — real ones only, including the gate-4 degradation record
-verbatim; (5) **Leftovers** — noticed but unfixed defects. Omit empty
-sections. Do not restate the request, do not list invoked tools, do not add
-empty "structural" sections.
+Report the outcome, criterion counts, failed or missing IDs, evidence location
+and residual risks (including gate 4 degradation). Link details on demand.
+Omit empty sections, tool lists and restatements of the request.

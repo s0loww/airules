@@ -96,7 +96,7 @@ verification gate.
 
 Apply the triage boundary of the root contract ("Work cycle"): only
 **full-cycle** tasks enter the pipeline. If the task is a quick-fix — edit
-directly and go to stage 5 with minimal verification (syntax check only).
+directly and go to stage 5 with minimal verification (the applicable matrix row).
 Two bypass paths sit outside both modes: tasks touching **docs only**
 (Markdown / rules / docs) skip the pipeline and code validators — use the
 `verification-matrix.md` row "Docs/rules/playbook only"; tasks authoring
@@ -144,14 +144,13 @@ The plan must satisfy the acceptance criteria before stage 3:
 - Each task has a verification step (syntax check, a tool query, an
   assertion, manual reproduction).
 - For changes that will carry automated tests, the plan names the seams to
-  test (`test-discipline.md`); seam approval travels with plan approval.
+  test (`test-discipline.md`); reuse established interfaces autonomously.
 - Risks and rollback are explicit, especially for data-structure changes
   (stable identifiers preserved where the format carries them, data-store
   writes and migrations, permission grants).
-- The plan is reviewed by the user. User approval is a hard gate; do not move
-  to stage 3 without it. The one exception is an autonomous run
-  (`autonomous-run.md`): there the per-plan approval is replaced by a
-  recorded standing permission before the run and ratification after it.
+- Proceed within clear authorized scope. Ask for material business decisions,
+  explicitly requested plan review or protected actions. Preserve the approval
+  boundaries of the root contract and autonomous-run.md.
 
 For projects on the OpenSpec workflow the plan lives in
 `openspec/changes/<change-name>/tasks.md`, the design in `design.md`. The
@@ -220,12 +219,9 @@ than fifteen — the task is not bounded; cut it into slices.
 
 #### Tests run inside the implementing launch
 
-By default one launch of the implementing role carries the whole loop: code →
-cheap check (syntax, static) → deployment to the test environment → targeted
-test → full regression → green. The tests it writes stay in the suite. An
-accumulated regression suite is already an independent oracle — it was
-written by earlier sessions, not by this launch — and a separate executor of
-tests adds nothing to it.
+The implementer owns targeted RED/GREEN checks and retains the tests.
+Group compatible deployments. Stage 5 owns regression once per integrated
+change under `acceptance.md`. Never schedule the closing gate per slice.
 
 `tester` is therefore a role for two occasions, not a stage after every
 implementation:
@@ -254,11 +250,9 @@ A red gate gets **three fix iterations**, then escalation.
   Failures of the cheap check (syntax) do not count.
 - The count is kept per gate of the slice, not per launch: a fresh executor
   does not reset it.
-- Escalation goes executor → orchestrator, then by mode. In interactive work
-  the orchestrator stops and asks the operator. In an autonomous run it
-  decides and records — change the approach, re-plan, raise the effort, or
-  park the slice in the open-questions register and continue the independent
-  slices (`autonomous-run.md`).
+- After three attempts reassess the hypothesis, fixture and approach.
+  The lead can re-plan within authorization. Ask only for a decision or
+  access that is actually missing. Preserve autonomous-run.md boundaries.
 
 A green targeted smoke closes only the links it exercises. For a new kind of
 entity the acceptance adds what the smoke does not reach by itself: a repeat
@@ -430,7 +424,7 @@ escalation is a per-run decision, never the role's default (`ROLES.md`,
 
 ### Stage 5 — Verification gate (main agent)
 
-Run the closing gate from `verification-matrix.md`. For full-cycle tasks this
+Reconcile existing evidence first. Run outstanding parts of the closing gate from `verification-matrix.md`. For full-cycle tasks this
 is non-negotiable.
 
 ## Subagent completion control

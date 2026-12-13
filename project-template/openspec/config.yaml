@@ -21,3 +21,11 @@
 #     additional_sections: []
 #   tasks:
 #     additional_sections: []
+
+schema: spec-driven
+rules:
+  tasks:
+    - Assign acceptance IDs and independent expected results before coding.
+    - Group development tasks by behavior with a targeted check per block.
+    - Smoke interactions at integration. Reserve static checks, full regression and scenario reconciliation for one final acceptance block.
+    - Batch fixes and recheck failed and affected cases. State the reason for a wider rerun.

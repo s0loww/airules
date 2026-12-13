@@ -147,7 +147,7 @@ turns that remain, not the task alone:
 Example: 60 thousand of raw reading, 20 turns ahead — 1.2 million yourself
 against 16 thousand + 3 thousand × 20 = 76 thousand delegated. Near the end
 of a session (one or two turns left) the same reading is cheaper done
-yourself. Under ~5 tool calls the work is yours whatever the arithmetic says.
+yourself. Use expected savings and coordination cost rather than a fixed call count.
 
 - **The report is short.** A summary within the size the task sets (default:
   up to ~300 words) plus the path to the full report in a file

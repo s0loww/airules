@@ -21,13 +21,13 @@ python ci/simulate_install.py --emit-inventory
 <!-- generated:stats -->
 | | |
 |---|---|
-| версия | 0.17.0 |
-| правил | 55 |
+| версия | 0.18.0 |
+| правил | 56 |
 | скиллов | 51 |
 | ролей субагентов | 13 |
 | команд | 4 |
 | гейтов | 4 |
-| файлов в цели | 447 |
+| файлов в цели | 448 |
 <!-- /generated:stats -->
 
 ## Что появляется в целевом проекте
@@ -52,7 +52,7 @@ tools/                   библиотеки оверлея (agent-1c, com-tool
 <!-- generated:tree-counts -->
 | Каталог | Файлов |
 |---|---|
-| `rules/` | 55 |
+| `rules/` | 56 |
 | `.airules/` | 2 |
 | `openspec/` | 5 |
 | `tools/` | 53 |
@@ -77,12 +77,12 @@ tools/                   библиотеки оверлея (agent-1c, com-tool
 | `invariant` | 21 | что всегда верно про код такого вида; привязано к файлу |
 | `case` | 2 | симптом → фикс |
 | `recipe` | 8 | задача → процедура |
-| `process` | 23 | как вести работу: делегирование, память, верификация |
+| `process` | 24 | как вести работу: делегирование, память, верификация |
 | `router` | 1 | навигация к соседним правилам |
 <!-- /generated:genres -->
 
 <!-- generated:rules-core -->
-**Ядро** (23): `autonomous-run`, `autonomous-run-templates`, `case-book`, `collaboration-modes`, `context-packs`, `debugging-loop`, `decision-interview`, `decisions-log`, `intent-testing`, `orchestrator-economy`, `outbound-messages`, `preflight-worktree`, `script-contract`, `sdd-integrations`, `session-handoff`, `session-map`, `subagent-pipeline`, `subagent-task-templates`, `subagents-model-routing`, `test-discipline`, `test-model`, `tool-output-economy`, `verification-matrix`.
+**Ядро** (24): `acceptance`, `autonomous-run`, `autonomous-run-templates`, `case-book`, `collaboration-modes`, `context-packs`, `debugging-loop`, `decision-interview`, `decisions-log`, `intent-testing`, `orchestrator-economy`, `outbound-messages`, `preflight-worktree`, `script-contract`, `sdd-integrations`, `session-handoff`, `session-map`, `subagent-pipeline`, `subagent-task-templates`, `subagents-model-routing`, `test-discipline`, `test-model`, `tool-output-economy`, `verification-matrix`.
 <!-- /generated:rules-core -->
 
 <!-- generated:rules-overlay -->

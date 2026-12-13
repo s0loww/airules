@@ -47,21 +47,18 @@
 - **Quick-fix:** short plan → edit → local check → compact report.
 - **Full-cycle:** clarify the goal → gather context → success criteria →
   minimal edit → verification → report.
-- **Boundary:** a task is full-cycle when any of these holds — more than
-  ~20 changed lines, more than one module, any data-structure/schema
-  change, any architectural impact, any non-trivial bug. Risk escalators
-  that force full-cycle even for a small edit are listed in
-  `rules/subagent-pipeline.md`, stage 1. When in doubt, full-cycle wins.
+- **Boundary:** choose by behavioral risk, coupling and reversibility.
+  Apply stage 1 of `rules/subagent-pipeline.md`. Size alone never forces a plan.
+  Full cycle uses `rules/acceptance.md`: targeted checks per block, integration
+  smoke, then one final static and regression pass. Repeat only with cause.
 - **Keep the lead context clean.** Every call re-reads the whole context, so
   raw material read once is paid for again on every remaining turn. Hand a
   subagent the work whose raw material is needed to reach a conclusion but
   not afterwards: searches, surveys, reading logs, diffs and transcripts,
   reconciliations, collecting facts across many files. Scouting is a
   low-tier role. Keep what you reason over: dense implementation, live
-  iteration on a system, decisions, the dialogue with the user. Rule of
-  thumb: more than ~15–20 thousand tokens of raw reading ahead and the
-  session goes on for more than a few turns — delegate when authorized;
-  under ~5 tool calls — do it yourself. The report comes back short, with
+  iteration on a system, decisions, the dialogue with the user. Delegate when authorized and the saved reading outweighs
+  handoff and verification cost. The report comes back short, with
   details in a file; for a read-only worker the lead persists its bounded
   evidence (`rules/session-map.md`). Spot-check the one or two facts the decision
   rests on, not the whole report.
@@ -77,7 +74,7 @@
 
   | Mechanism | When |
   | --- | --- |
-  | Yourself | under ~5 tool calls; you reason over the details; live iteration |
+  | Yourself | small bounded work; you reason over the details; live iteration |
   | Subagent | much reading, a short conclusion, no user involvement needed |
   | Linked session | a self-contained task with its own code edits and dialogue with the user |
   | Handoff / new session | a change of topic needing no coordination, or the context is already large |

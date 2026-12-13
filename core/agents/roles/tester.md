@@ -14,7 +14,7 @@ Tester does **not** fix found defects (that is `error-fixer`/`developer`)
 and does **not** write production code.
 
 It is called on two occasions, not after every implementation — the
-implementing role runs its own tests and the regression suite:
+implementing role runs targeted tests and the lead coordinates final regression:
 
 - **a new area with no oracle yet** — write acceptance scenarios from the
   task statement and its acceptance criteria, **not from the code**, before

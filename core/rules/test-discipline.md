@@ -26,23 +26,18 @@ A **seam** is an interface where behavior can be exercised without editing
 the code at that place. Tests live at seams; choosing them is a design
 decision, not a by-product of writing tests.
 
-- **Test only at pre-agreed seams.** In the full-cycle pipeline the seams
-  are named in the stage-2 plan and approved together with it. Standalone —
-  confirm before the first test: *"what is the public interface, and which
-  seams do we test?"*
+- Use established public interfaces autonomously. Record the chosen seam
+  in a full-cycle plan. Ask only when a new seam changes scope or contracts.
 - Prefer existing seams over new ones; prefer the highest seam that still
   gives a deterministic signal; the fewer seams, the better.
-- Rationale: everything cannot be tested. Pre-agreeing seams lands the
-  effort on critical paths and hard logic instead of scattering it over
-  every edge case.
 - Wanting to test *behind* the interface is a signal the module has the
   wrong shape — raise it, do not tunnel through.
 
 ## The loop
 
-- **Red before green.** Watch the test fail before making it pass; a test
-  that never failed proves nothing.
-- **Vertical slices.** One test → one piece of implementation → repeat. Each
+- **Red before green.** Watch the test fail before making it pass; verify the intended mismatch,
+  excluding setup and transport errors. Group examples for one behavior.
+- **Vertical slices.** One behavior → one piece of implementation → repeat. Each
   next test reacts to what the previous cycle taught.
 - Refactoring is a separate pass after green, inside the plan's scope — not
   a step of the red-green loop and not an excuse to rewrite neighbors while
@@ -88,8 +83,8 @@ Each item below is a way a suite reports the wrong verdict while every test
   known-positive control before reading emptiness as "no data".
 - **Silenced errors.** When the code under test logs failures instead of
   raising them, the run's verdict includes the error log for the run's time
-  window: any error there fails the run, even if every functional check is
-  green.
+  window: correlate by run, session, actor and operation. Attributable
+  unexpected errors fail the check. Unresolved attribution leaves it indeterminate.
 - **Admin-only runs.** Behavior that depends on permissions is run under
   each target role, not only under an administrator. Access restriction is
   checked quantitatively — the restricted user sees strictly fewer rows,
@@ -131,7 +126,7 @@ paper over — lives there.
 
 ## Companion rules
 
-- `verification-matrix.md` — soft gate D runs the affected tests as part of
+- `verification-matrix.md` — gate D runs the affected tests as part of
   the closing gate.
 - `test-model.md` — which channel a test runs through and whether its
   verdict gates or advises.

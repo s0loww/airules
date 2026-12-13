@@ -31,8 +31,8 @@ path**. In a workspace — which plan artifact to write.
 5. For each step and for the plan as a whole, write out risks and edge
    cases.
 6. If the change will carry automated tests, name the seams to test — the
-   highest seam that still gives a deterministic signal; the plan carries
-   the seams to approval.
+   highest seam that still gives a deterministic signal; map each block to a local check and reserve
+   integration smoke, static checks and regression for their respective stages.
 7. Write the plan TO A FILE at the path from the orchestrator; in a
    workspace — to the corresponding task artifact (see the workspace
    integration rule).

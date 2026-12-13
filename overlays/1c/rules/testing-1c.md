@@ -182,3 +182,23 @@ finding about the product.
 | ibcmd / ibsrv environments | skill `ibcmd-ibsrv` |
 | Vanessa scenario pitfalls | `tools/agent-1c/DEPLOYMENT.md` |
 | Unit tests | `unit-tests-1c.md` |
+
+## Verification cadence
+
+Use acceptance.md across the change. Batch compatible blocks per delivery
+when the next decision does not depend on a live result. Reuse a matching
+test build. Verify the deployed revision, platform build, extension set and
+target before counting live results. Run targeted examples during development,
+one integration smoke and the declared full regression at acceptance.
+Correlate logs by session, operation, user and time window.
+
+| Changed behavior | Required observations when applicable |
+| --- | --- |
+| Calculation or report | independent totals, zero, boundary and rounding |
+| Query | known-positive, empty and duplicate controls on real execution |
+| Posting | movements, repost and reversal |
+| Exchange or scheduled job | duplicate delivery, partial input and recovery |
+| Access | allowed and forbidden records under the intended role |
+| Form | client opens, changed action and visible result |
+| Extension | applicability, interception and preserved base behavior |
+| Schema | existing test database upgrade and retained records |

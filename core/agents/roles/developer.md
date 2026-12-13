@@ -35,7 +35,7 @@ workspace artifact, if one is maintained.
    and search the name-keyed lists by the name of a neighbouring entity: the
    map is not exhaustive, and a round on the test environment costs minutes.
 7. Carry the test loop yourself, in this launch: deployment to the test
-   environment → targeted test → full regression, until green. Tests you
+   environment when needed → targeted test. Regression belongs to final acceptance. Tests you
    wrote stay in the suite. A red gate has three fix iterations (a fix plus
    a re-run of the same gate; syntax failures do not count) — after the
    third, stop and report to the orchestrator instead of trying again.

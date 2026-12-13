@@ -197,7 +197,7 @@ class EmbeddedRulepackTests(unittest.TestCase):
                 self.assertEqual(record["bytes"], path.stat().st_size, relative)
 
             inventories = manifest["inventories"]
-            expected_counts = {"rules": 55, "roles": 13, "skills": len(source_skill_ids())}
+            expected_counts = {"rules": 56, "roles": 13, "skills": len(source_skill_ids())}
             for kind, expected in expected_counts.items():
                 rows = inventories[kind]
                 ids = [item["id"] for item in rows]

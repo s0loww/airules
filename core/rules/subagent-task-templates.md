@@ -162,7 +162,7 @@ Context to use:
 Verification:
 <commands and expected evidence>
 You carry the test loop yourself: cheap check → deployment to the test
-environment → targeted test → full regression. A red gate has three fix
+environment when needed → targeted test. Reserve regression for change acceptance. A red gate has three fix
 iterations (a fix plus a re-run of the same gate; syntax failures do not
 count); after the third, stop and report.
 

@@ -16,6 +16,12 @@ I'll create a change with artifacts:
 - design.md (how)
 - tasks.md (implementation steps)
 
+Before coding, map acceptance IDs to independent expectations and evidence.
+Group tasks into development blocks with a minimal functional check each,
+an integration smoke when applicable, and a single final acceptance block
+for static checks, full regression and reconciliation against the scenarios.
+Keep project-specific mandatory checks. Do not duplicate closing checks per block.
+
 When ready to implement, run the openspec-apply-change skill
 
 ---

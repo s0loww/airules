@@ -27,7 +27,7 @@ signal is a regression waiting to happen.
 
 - **Quick-fix path** (root contract, "Work cycle" boundary): a syntax error
   or a one-line fix whose cause is evident from the failure itself does not
-  require phases 1–3 — fix directly; soft gate A of the closing gate still
+  require phases 1–3 — fix directly; gate A of the closing gate still
   applies when a reproduction existed.
 - **Emergency fix** (`collaboration-modes.md`): restore the broken path
   first with the minimal change; build the loop only when the cause is not
@@ -145,7 +145,7 @@ change.
 
 ## Companion rules
 
-- `verification-matrix.md` — soft gate A re-runs the phase-1 loop as part of
+- `verification-matrix.md` — gate A re-runs the phase-1 loop as part of
   the closing gate.
 - `test-discipline.md` — what a regression test worth keeping looks like.
 - `subagent-pipeline.md` — `error-fixer` runs this loop inside stage 3;
