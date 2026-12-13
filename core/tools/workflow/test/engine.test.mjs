@@ -309,3 +309,12 @@ test('string false cannot enable target mutations', async t => {
   const f = await fixture(t)
   assert.throws(() => new WorkflowHost({ ...f.options, allowTargetMutations: 'false' }), /HOST_CONFIGURATION_REQUIRED/u)
 })
+
+test('workflow requires every planned assertion', async t => {
+  for (const [ids, verdict] of [[['fixture'], 'PASS'], [['fixture', 'missing'], 'FAIL']]) {
+    const f = await fixture(t, { steps: [{ id: 'source', adapter: 'local', operation: 'check', expectedAssertions: ids }] })
+    const result = await f.run(await f.plan())
+    assert.equal(result.verdict, verdict)
+    assert.deepEqual(result.steps[0].evidence.summary, { expected: ids.length, missing: ids.slice(1), failed: [] })
+  }
+})

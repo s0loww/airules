@@ -167,6 +167,7 @@ test('test summary rejects empty, stale, malformed, incomplete and all-skipped r
   assert.equal(validateEvidence('test-summary', { ...data, runId: 'old' }, context).status, 'indeterminate')
   assert.equal(validateEvidence('test-summary', { ...data, complete: false }, context).status, 'indeterminate')
   assert.equal(validateEvidence('test-summary', { ...data, tests: 0 }, context).status, 'failed')
+  assert.equal(validateEvidence('test-summary', { ...data, skipped: 1 }, context).status, 'failed')
   assert.equal(validateEvidence('test-summary', { ...data, skipped: 2 }, context).status, 'failed')
   assert.equal(validateEvidence('test-summary', { ...data, failures: -1 }, context).status, 'indeterminate')
   assert.equal(validateEvidence('test-summary', { ...data, failures: 3 }, context).status, 'indeterminate')

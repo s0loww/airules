@@ -272,7 +272,12 @@ def checks():
        all(r.loc and r.loc.path and r.loc.line for r in env.records))
 
     # -- describe ------------------------------------------------------
+    del CALLS[:]
     env = facade.describe("Справочники.ДоговорыКонтрагентов")
+    dossier_args = next(args for kind, tool, args in CALLS
+                        if kind == "graph" and tool == "get_object_dossier")
+    ok("describe without a configured graph scope uses the backend default",
+       "project_id" not in dossier_args)
     consulted = {b["name"] for b in env.coverage.backends}
     eq("describe consults both backends", consulted, {"graph", "code"})
     ok("describe dedupes rather than concatenates",
@@ -281,6 +286,16 @@ def checks():
     attribute_ids = [r.id for r in env.records if r.kind == "attribute"]
     eq("each attribute survives exactly once",
        len(attribute_ids), len(set(attribute_ids)))
+
+    graph = facade.registry.get().backend("graph")
+    graph.project_id = "Explicit_Extension_Scope"
+    del CALLS[:]
+    facade.describe("Справочники.ДоговорыКонтрагентов")
+    eq("describe sends the graph project ID rather than the facade alias",
+       next(args.get("project_id") for kind, tool, args in CALLS
+            if kind == "graph" and tool == "get_object_dossier"),
+       "Explicit_Extension_Scope")
+    graph.project_id = None
 
     # an object nobody has: an empty answer must say so, not look like one
     env = facade.describe("Документы.НесуществующийДокументТест")
@@ -412,6 +427,17 @@ def checks():
     except KeyError:
         out.append((True, "an unpublished tool is refused"))
     facade.registry.expose = {}
+
+    ssl = registry_mod.Backend("ssl", "http://tail:8008/mcp", expose=["ssl_search"])
+    facade.registry.shared.backends["ssl"] = ssl
+    eq("a tool keeps its existing kind prefix",
+       facade.exposure(), {"ssl_search": ("ssl", "ssl_search", ["shared"])})
+    ssl.expose.append("search")
+    eq("overlapping names keep both original routes", facade.exposure(), {
+        "ssl_search": ("ssl", "search", ["shared"]),
+        "ssl_ssl_search": ("ssl", "ssl_search", ["shared"]),
+    })
+    del facade.registry.shared.backends["ssl"]
 
     # -- 0.2: platform verbs --------------------------------------------
     del CALLS[:]

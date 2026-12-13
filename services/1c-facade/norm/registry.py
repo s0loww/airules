@@ -22,13 +22,14 @@ EXAMPLE_PATH = os.path.join(HERE, "registry.example.json")
 class Backend(object):
     """One MCP endpoint plus the container that serves it, if any."""
 
-    __slots__ = ("kind", "url", "container", "cold_ok", "timeout", "code_root", "expose")
+    __slots__ = ("kind", "url", "container", "cold_ok", "timeout", "code_root", "expose",
+                 "project_id")
 
     DEFAULT_TIMEOUT = 120.0
     DEFAULT_CODE_ROOT = "/app/code"
 
     def __init__(self, kind, url, container=None, cold_ok=False, timeout=None,
-                 code_root=None, expose=None):
+                 code_root=None, expose=None, project_id=None):
         self.kind = kind                # "code" | "graph"
         self.url = url
         self.container = container      # docker name, or None if not managed
@@ -44,6 +45,7 @@ class Backend(object):
         # means "whatever the registry-wide default for this kind says"; an
         # explicit empty list switches publication off for this backend.
         self.expose = list(expose) if expose is not None else None
+        self.project_id = project_id    # explicit graph scope for object dossiers
 
     def __repr__(self):
         return "Backend(%s, %s)" % (self.kind, self.url)
@@ -123,18 +125,12 @@ def _backend_from_dict(kind, spec):
     return Backend(kind=kind, url=spec["url"], container=spec.get("container"),
                    cold_ok=bool(spec.get("cold_ok", False)),
                    timeout=spec.get("timeout"), code_root=spec.get("code_root"),
-                   expose=spec.get("expose"))
+                   expose=spec.get("expose"), project_id=spec.get("project_id"))
 
 
 def _project_from_dict(name, raw, parent=None):
-    backends = {}
-    for kind, spec in (raw.get("backends") or {}).items():
-        backends[kind] = Backend(kind=kind, url=spec["url"],
-                                 container=spec.get("container"),
-                                 cold_ok=bool(spec.get("cold_ok", False)),
-                                 timeout=spec.get("timeout"),
-                                 code_root=spec.get("code_root"),
-                                 expose=spec.get("expose"))
+    backends = {kind: _backend_from_dict(kind, spec)
+                for kind, spec in (raw.get("backends") or {}).items()}
     return Project(name=name, source=raw.get("source"), backends=backends,
                    aliases=raw.get("aliases"), frozen=raw.get("frozen", False),
                    parent=parent, extensions=sorted(raw.get("extensions") or ()))

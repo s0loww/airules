@@ -94,8 +94,15 @@ class CodexTargetTests(unittest.TestCase):
             else:
                 self.assertIn(role["model"], mapping["tiers"].values())
                 self.assertIn(role["model_reasoning_effort"], mapping["efforts"].values())
-        self.assertIn("gpt-6.1-sol", body)
+        self.assertIn("gpt-6.3-astra", body)
+        self.assertIn("gpt-6.2-sol", body)
         self.assertNotIn("NOT CONFIGURED: AGENTS_TABLE", body)
+
+    def test_effort_limits(self):
+        self.assertTrue(target.supports_effort("gpt-6.3-astra", "persistent"))
+        self.assertFalse(target.supports_effort("gpt-6.2-sol", "persistent"))
+        self.assertTrue(target.supports_effort("gpt-6.2-sol", "ultra"))
+        self.assertFalse(target.supports_effort("gpt-6-luna", "ultra"))
 
     def test_common_composition_budget_and_no_default_mcp(self):
         self.assertEqual("codex", self.manifest["composition"]["target"]["id"])

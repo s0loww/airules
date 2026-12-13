@@ -52,6 +52,7 @@ export function validateEvidence(name, data, context = {}) {
     }
     if (data.failures + data.errors + data.skipped > data.tests) return unknown('Test counts are inconsistent')
     if (data.tests === 0 || data.tests === data.skipped) return failed('No tests were executed')
+    if (data.skipped > 0) return failed('Regression report contains skipped tests')
     return data.failures === 0 && data.errors === 0 ? passed() : failed('Tests reported errors or failures')
   }
   return unknown('Evidence validator is not supported')

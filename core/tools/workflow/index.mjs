@@ -119,6 +119,7 @@ export class WorkflowHost {
       if (descriptor.id !== provider.adapterId) fail('ADAPTER_ID_MISMATCH')
       const operation = descriptor.operations[step.operation]
       if (!operation) fail('OPERATION_UNSUPPORTED')
+      if (step.expectedAssertions && operation.validator !== 'assertions') fail('EXPECTED_ASSERTIONS_REQUIRE_ASSERTIONS_VALIDATOR')
       if (!BUILTIN_VALIDATORS.has(operation.validator) && typeof this.validators[operation.validator] !== 'function') fail('VALIDATOR_NOT_REGISTERED')
       if (mutation(operation.effects) && operation.validator === 'process-exit') fail('MUTATION_REQUIRES_POSTCONDITION')
       const values = binding.inputs?.[step.id] ?? step.inputs
@@ -313,11 +314,19 @@ export class WorkflowHost {
           }
           validateSchema(operation.resultSchema, output?.data)
           const validator = this.validators[step.validator] ?? ((data, context) => validateEvidence(step.validator, data, context))
-          const evidence = await validator(output.data, { runId, sourceDigest: plan.inputs.source.digest })
+          const evidence = await validator(output.data, { runId, sourceDigest: plan.inputs.source.digest, expectedAssertions: step.expectedAssertions })
           if (!['passed', 'failed', 'indeterminate'].includes(evidence?.status)) fail('INVALID_VALIDATOR_RESULT')
           row.status = evidence.status; row.reason = evidence.status === 'passed' ? null : safeReason(evidence.reason)
           row.evidence = { validator: step.validator, adapterId: step.adapterId, adapterDigest: step.adapterDigest,
             sourceDigest: plan.inputs.source.digest, validated: true }
+          if (step.expectedAssertions && evidence.status !== 'indeterminate' && Array.isArray(output.data?.assertions)) {
+            const observed = new Map(output.data.assertions.map(item => [item.id, item.passed]))
+            row.evidence.summary = {
+              expected: step.expectedAssertions.length,
+              missing: step.expectedAssertions.filter(id => !observed.has(id)),
+              failed: step.expectedAssertions.filter(id => observed.get(id) === false),
+            }
+          }
           if (output.data?.terminationConfirmed === false) { row.status = 'indeterminate'; row.reason = 'EXECUTOR_STOP_UNCONFIRMED'; retainLocks = true }
           if (digest(await this.inputs(plan.projectId, plan.workflowId)) !== digest(plan.inputs)) {
             row.status = 'indeterminate'; row.reason = 'INPUT_CHANGED_DURING_EXECUTION'; row.evidence.validated = false

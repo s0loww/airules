@@ -253,6 +253,14 @@ def roles(source):
     return registry
 
 
+def supports_effort(model, effort):
+    levels = ("low", "medium", "high", "xhigh", "max", "ultra", "persistent")
+    limit = {"gpt-6.3-astra": 7, "gpt-6.2-sol": 6, "gpt-6.2-astra": 6,
+             "gpt-6.1-sol": 6, "gpt-6.1-terra": 5, "gpt-6-luna": 5,
+             "gpt-6-astra": 6, "gpt-6-sol": 6, "gpt-5.6-luna": 5}
+    return effort in levels[:limit.get(model, 4)]
+
+
 def render_roles(source, output, stack, bindings):
     mapping = load_json(source / "targets/codex/models.json")
     overrides = bindings.get("models", {})
@@ -267,7 +275,7 @@ def render_roles(source, output, stack, bindings):
         tier = role["override"] if role["override"] in mapping["tiers"] else role["tier"]
         model = mapping["tiers"].get(tier)
         effort = mapping["efforts"].get(role["effort"])
-        if not isinstance(model, str) or not model.strip() or effort not in ("low", "medium", "high", "xhigh"):
+        if not isinstance(model, str) or not model.strip() or not supports_effort(model, effort):
             raise RenderError("invalid resolved model or effort")
         common = source / "core/agents/roles" / (role["base"] + ".md")
         domain = source / "overlays" / stack / "agents" / (role["base"] + ".md")

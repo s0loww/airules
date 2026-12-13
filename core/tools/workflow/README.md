@@ -135,7 +135,10 @@ Run без --execute отвергается. CLI намеренно не раз�
 `process-exit` доказывает лишь техническое завершение; для target mutation
 он не принимается. `assertions` требует complete и непустые уникальные assertions.
 `test-summary` требует complete, положительное число реально исполненных tests,
-согласованные counters, отсутствие failures/errors, совпадающие runId/sourceDigest.
+согласованные counters, отсутствие failures/errors/skipped, совпадающие runId/sourceDigest.
+Для обязательных сценариев задайте в шаге `"expectedAssertions": ["AC-01", "AC-02"]`
+с валидатором `assertions`. Список непустой, ID уникальны. Счётчики не доказывают
+состав набора. Необязательные сценарии вынесите в отдельный шаг с `required: false`.
 JUnit/XML пока не разбираются: доменный adapter должен дать нормализованный
 отчёт. Неизвестный validator, пустой отчёт и stale source не дают PASS.
 

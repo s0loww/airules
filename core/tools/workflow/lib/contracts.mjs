@@ -203,11 +203,15 @@ export function validateWorkflow(input) {
   if (!Array.isArray(workflow.steps) || !workflow.steps.length || workflow.steps.length > 1024) fail('$workflow.steps', 'expected 1..1024 steps')
   const steps = new Map()
   for (const step of workflow.steps) {
-    objectKeys(step, ['id', 'adapter', 'operation', 'dependsOn', 'inputs', 'resources', 'required', 'timeoutMs'], ['id', 'adapter', 'operation'], '$step')
+    objectKeys(step, ['id', 'adapter', 'operation', 'dependsOn', 'inputs', 'resources', 'required', 'timeoutMs', 'expectedAssertions'], ['id', 'adapter', 'operation'], '$step')
     for (const key of ['id', 'adapter', 'operation']) identifier(step[key], `$step.${key}`)
     if (steps.has(step.id)) fail('$workflow', 'duplicate step id')
     for (const [key, value] of Object.entries({ dependsOn: [], inputs: {}, resources: [], required: true, timeoutMs: 300_000 })) {
       if (!Object.hasOwn(step, key)) step[key] = value
+    }
+    if (Object.hasOwn(step, 'expectedAssertions')) {
+      stringList(step.expectedAssertions, '$step.expectedAssertions')
+      if (!step.expectedAssertions.length || step.expectedAssertions.some(id => !id.trim())) fail('$step.expectedAssertions', 'expected nonempty assertion IDs')
     }
     stringList(step.dependsOn, '$step.dependsOn', true); stringList(step.resources, '$step.resources', true)
     if (!plain(step.inputs)) fail('$step.inputs', 'expected object')

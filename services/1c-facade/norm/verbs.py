@@ -527,6 +527,9 @@ class Facade(object):
             return
 
         args = {"object_name": id}
+        graph = project.backend("graph")
+        if graph and graph.project_id:
+            args["project_id"] = graph.project_id
         passed = sorted(wanted - _OWN_SECTIONS)
         if passed:
             args["sections"] = passed
@@ -1023,9 +1026,9 @@ class Facade(object):
 
         Returns {public name: (kind, tool, [project names, default first])}.
         The route is data -- the registry's `expose` lists -- not code: a tool
-        joins or leaves the facade by editing the registry. The public name is
-        `<kind>_<tool>`: Claude accepts tool names matching [a-zA-Z0-9_-] only,
-        so the `code.verify_xml` spelling of the design is not an option.
+        joins or leaves the facade by editing the registry. Public names use
+        `<kind>_<tool>`, keeping a tool's existing kind prefix when its name
+        is available. The final name matches [a-zA-Z0-9_-].
         """
         plan = {}
         names = self.registry.names()
@@ -1044,6 +1047,13 @@ class Facade(object):
         for kind, backend in sorted(self.registry.shared.backends.items()):
             for tool in backend.expose or []:
                 plan.setdefault(_public_name(kind, tool), (kind, tool, [SHARED]))
+        original_names = set(plan)
+        for name, (kind, tool, _) in list(plan.items()):
+            prefix = "%s_" % kind
+            if tool.startswith(prefix):
+                short_name = _public_name(kind, tool[len(prefix):])
+                if short_name not in original_names and short_name not in plan:
+                    plan[short_name] = plan.pop(name)
         return plan
 
     def _holder(self, name):
